@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ML Food Delivery Time Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+  <div class="bg-image"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- Floating food emojis -->
+  <div class="floaties">
+    <span style="--d:0s;--x:5%;--s:1.4">🍕</span>
+    <span style="--d:3s;--x:15%;--s:1.0">🍔</span>
+    <span style="--d:6s;--x:78%;--s:1.3">🍜</span>
+    <span style="--d:1s;--x:88%;--s:0.9">🌮</span>
+    <span style="--d:4s;--x:55%;--s:1.2">🍣</span>
+    <span style="--d:7s;--x:35%;--s:0.8">🍩</span>
+    <span style="--d:2s;--x:65%;--s:1.1">🥗</span>
+    <span style="--d:5s;--x:92%;--s:1.3">🍛</span>
+  </div>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">🛵 <span>FooD</span>Delivery</div>
+    <div class="nav-links">
+      <a href="#predictor">Predictor</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#ml-info">ML Model</a>
+      <a href="#tech-stack">Tech Stack</a>
+    </div>
+    <div class="nav-badge">🤖 ML PROJECT</div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-content">
+      <div class="hero-tag animate-in" style="--i:0">🤖 Machine Learning Project</div>
+      <h1 class="hero-title animate-in" style="--i:1">
+        <span class="line1">FOOD DELIVERY</span>
+        <span class="line2">TIME <em>PREDICTOR</em></span>
+      </h1>
+      <p class="hero-sub animate-in" style="--i:2">
+        A ML Web Application that predicts real delivery time<br/>
+        using <strong>Linear Regression</strong> + <strong>Google Maps API</strong> + <strong>Flask</strong>
+      </p>
+      <div class="hero-stats animate-in" style="--i:3">
+        <div class="stat">
+          <span class="stat-num" data-count="97">0</span><span class="stat-pct">%</span>
+          <span class="stat-label">Model Accuracy</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num" data-count="3">0</span>
+          <span class="stat-label">Input Features</span>
+        </div>
+        <div class="stat-div"></div>
+        
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num">Live</span>
+          <span class="stat-label">Maps Distance</span>
+        </div>
+      </div>
+      <a href="#predictor" class="hero-cta animate-in" style="--i:4">
+        Try the Predictor ↓
+      </a>
+    </div>
+    <div class="hero-visual animate-in" style="--i:2">
+      <div class="hero-ring ring1"></div>
+      <div class="hero-ring ring2"></div>
+      <div class="hero-ring ring3"></div>
+      <div class="hero-emoji">🛵</div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how-it-works">
+    <div class="section-inner">
+      <div class="section-label">System Flow</div>
+      <h2 class="section-title">How The System Works</h2>
+      <p class="section-sub">5 simple steps from input to prediction</p>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="step-num">01</div>
+          <div class="step-icon">📝</div>
+          <h3>User Input</h3>
+          <p>User enters restaurant & delivery location, prep time and traffic level on the website</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-num">02</div>
+          <div class="step-icon">🗺️</div>
+          <h3>Maps API</h3>
+          <p>Flask backend calls Google Maps Distance Matrix API to fetch real distance in km</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-num">03</div>
+          <div class="step-icon">🤖</div>
+          <h3>ML Model</h3>
+          <p>Distance, prep time and traffic are passed into the trained Linear Regression model</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-num">04</div>
+          <div class="step-icon">⚡</div>
+          <h3>Prediction</h3>
+          <p>Model calculates and returns the accurate delivery time estimate in minutes</p>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <div class="step-num">05</div>
+          <div class="step-icon">✅</div>
+          <h3>Result Shown</h3>
+          <p>Final predicted delivery time is displayed live on the website for the user</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREDICTOR FORM -->
+  <section class="section predictor-section" id="predictor">
+    <div class="section-inner">
+      <div class="section-label">Live Demo</div>
+      <h2 class="section-title">Try The Predictor</h2>
+      <p class="section-sub">Enter your details and get an instant ML-powered prediction</p>
+      <div class="predictor-wrapper">
+        <div class="pred-card">
+          <div class="pred-card-header">
+            <span class="pulse-dot"></span> ML Model is Live &amp; Ready
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label for="restaurant">📍 Restaurant Location</label>
+              <input id="restaurant" type="text" placeholder="e.g. Vijay Nagar, Indore"/>
+            </div>
+            <div class="field">
+              <label for="delivery">🏠 Delivery Location</label>
+              <input id="delivery" type="text" placeholder="e.g. Bhawarkua, Indore"/>
+            </div>
+          </div>
+          <div class="info-note">
+            💡 <strong>No Google Maps API key?</strong> Leave locations empty and enter distance manually below.
+          </div>
+          <div class="field-group">
+            <div class="field">
+              <label for="prep">🍳 Preparation Time (min)</label>
+              <input id="prep" type="number" min="0" max="120" value="15"/>
+            </div>
+            <div class="field">
+              <label for="traffic">🚦 Traffic Level</label>
+              <select id="traffic">
+                <option value="low">🟢 Low Traffic</option>
+                <option value="medium" selected>🟡 Medium Traffic</option>
+                <option value="high">🔴 High Traffic</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="manualDist">📏 Distance (km) — Manual Entry</label>
+            <input id="manualDist" type="number" min="0.1" step="0.1" placeholder="e.g. 4.5  (leave blank if using Maps API)"/>
+          </div>
+          <button class="btn" id="predictBtn" onclick="predict()">
+            <span class="btn-text">🚀 Predict Delivery Time</span>
+            <span class="btn-loader" hidden><span class="spinner"></span> Calculating…</span>
+          </button>
+        </div>
+
+        <!-- Result -->
+        <div class="result-panel" id="resultPanel" style="display:none">
+          <div class="result-moto-wrap">
+            <div class="result-road-track">
+              <div class="road-dash"></div><div class="road-dash"></div>
+              <div class="road-dash"></div><div class="road-dash"></div>
+            </div>
+            <div class="result-moto">🛵</div>
+          </div>
+          <p class="result-label">⏱ Estimated Delivery Time</p>
+          <p class="result-time" id="resultTime">-- min</p>
+          <div class="result-chips" id="resultDetails"></div>
+          <div class="result-note">Powered by Linear Regression ML Model</div>
+        </div>
+        <div class="error-box" id="errorBox" style="display:none"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ML MODEL INFO -->
+  <section class="section dark-section" id="ml-info">
+    <div class="section-inner">
+      <div class="section-label">Machine Learning</div>
+      <h2 class="section-title">About The ML Model</h2>
+      <p class="section-sub">Understanding the brain behind the prediction</p>
+      <div class="ml-grid">
+        <div class="ml-card">
+          <div class="ml-icon">🎯</div>
+          <h3>Problem Type</h3>
+          <p><strong>Regression Problem</strong></p>
+          <p>Output is a continuous number (minutes), not a category — so we use Regression not Classification.</p>
+        </div>
+        <div class="ml-card">
+          <div class="ml-icon">📊</div>
+          <h3>Algorithm Used</h3>
+          <p><strong>Linear Regression</strong></p>
+          <p>Finds the best-fit mathematical line through training data to predict output from inputs.</p>
+        </div>
+        <div class="ml-card">
+          <div class="ml-icon">📥</div>
+          <h3>Input Features (X)</h3>
+          <ul>
+            <li>📏 Distance in km — from Maps API</li>
+            <li>🍳 Preparation Time in minutes</li>
+            <li>🚦 Traffic Level encoded as 1, 2, 3</li>
+          </ul>
+        </div>
+        <div class="ml-card">
+          <div class="ml-icon">📤</div>
+          <h3>Output (Y)</h3>
+          <p><strong>Delivery Time in Minutes</strong></p>
+          <p>Example: Distance=5km + Prep=15min + High Traffic = <strong>~52 minutes</strong></p>
+        </div>
+        <div class="ml-card">
+          <div class="ml-icon">🧠</div>
+          <h3>Model Logic</h3>
+          <ul>
+            <li>📍 More distance → More time</li>
+            <li>🚦 Higher traffic → More time</li>
+            <li>🍳 More prep time → More delay</li>
+            <li>📦 Model learns these from data</li>
+          </ul>
+        </div>
+        <div class="ml-card accent-card">
+          <div class="ml-icon">📈</div>
+          <h3>Model Performance</h3>
+          <div class="perf-bar-wrap">
+            <div class="perf-top"><span>R² Accuracy Score</span><strong>97%</strong></div>
+            <div class="perf-bar"><div class="perf-fill" style="--w:97%"></div></div>
+          </div>
+          <div class="perf-bar-wrap">
+            <div class="perf-top"><span>Training Samples</span><strong>500</strong></div>
+            <div class="perf-bar"><div class="perf-fill" style="--w:100%"></div></div>
+          </div>
+          <div class="perf-bar-wrap">
+            <div class="perf-top"><span>Test Split</span><strong>20%</strong></div>
+            <div class="perf-bar"><div class="perf-fill" style="--w:20%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      
+  </section>
+
+  <!-- TECH STACK -->
+  <section class="section" id="tech-stack">
+    <div class="section-inner">
+      <div class="section-label">Technologies</div>
+      <h2 class="section-title">Tech Stack Used</h2>
+      <p class="section-sub">Built with industry-standard tools and frameworks</p>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <div class="tech-icon">🐍</div>
+          <h3>Python 3</h3>
+          <p>Main programming language for both backend server and machine learning model</p>
+          <div class="tech-tag backend">Backend</div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">🌐</div>
+          <h3>Flask</h3>
+          <p>Lightweight Python web framework that handles routes, requests and responses</p>
+          <div class="tech-tag web">Web Framework</div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">🤖</div>
+          <h3>Scikit-learn</h3>
+          <p>Python ML library used to build and train the Linear Regression prediction model</p>
+          <div class="tech-tag ml">Machine Learning</div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">🔢</div>
+          <h3>NumPy</h3>
+          <p>Numerical computing library for handling arrays and mathematical operations</p>
+          <div class="tech-tag data">Data Processing</div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">🗺️</div>
+          <h3>Google Maps API</h3>
+          <p>Distance Matrix API to fetch real-world distance between restaurant and delivery location</p>
+          <div class="tech-tag api">API Integration</div>
+        </div>
+        <div class="tech-card">
+          <div class="tech-icon">🎨</div>
+          <h3>HTML / CSS / JS</h3>
+          <p>Frontend interface with animations, glassmorphism design and interactive prediction form</p>
+          <div class="tech-tag front">Frontend</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT ARCHITECTURE -->
+  <section class="section arch-section">
+    <div class="section-inner">
+      <div class="section-label">Architecture</div>
+      <h2 class="section-title">Project Architecture</h2>
+      <p class="section-sub">How all files and components connect together</p>
+      <div class="arch-grid">
+        <div class="arch-box frontend-box">
+          <div class="arch-box-title">🎨 Frontend</div>
+          <div class="arch-file">📄 index.html</div>
+          <div class="arch-file">🎨 style.css</div>
+          <div class="arch-file">⚙️ main.js</div>
+        </div>
+        <div class="arch-arrow">⟷</div>
+        <div class="arch-box backend-box">
+          <div class="arch-box-title">🐍 Backend</div>
+          <div class="arch-file">🚀 app.py (Flask)</div>
+          <div class="arch-file">🔗 /predict route</div>
+          <div class="arch-file">📡 API calls</div>
+        </div>
+        <div class="arch-arrow">⟷</div>
+        <div class="arch-box ml-box">
+          <div class="arch-box-title">🤖 ML Model</div>
+          <div class="arch-file">🧠 train_model.py</div>
+          <div class="arch-file">💾 model.pkl</div>
+          <div class="arch-file">📈 Linear Regression</div>
+        </div>
+        <div class="arch-arrow">⟷</div>
+        <div class="arch-box api-box">
+          <div class="arch-box-title">🗺️ Google Maps</div>
+          <div class="arch-file">📍 Distance Matrix</div>
+          <div class="arch-file">🛣️ Real Distance</div>
+          <div class="arch-file">🔑 API Key Auth</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">🛵 Food Delivery Predictor</div>
+      <p>Machine Learning + Web Development Project</p>
+      <div class="footer-tags">
+        <span>Python</span><span>Flask</span><span>Scikit-learn</span>
+        <span>NumPy</span><span>Google Maps API</span><span>HTML/CSS/JS</span>
+      </div>
+
+      <!-- Developer Info -->
+      <div class="footer-dev">
+        <p class="footer-dev-title">👨‍💻 Developed By</p>
+        <p class="footer-dev-name">Rahul Moguloju</p>
+        <div class="footer-contacts">
+          <a href="mailto:rahulmoguloju123@gmail.com" class="footer-link email-link">
+            📧 rahulmoguloju123@gmail.com
+          </a>
+          <a href="https://github.com/Rahul200644" target="_blank" class="footer-link github-link">
+            🐙 github.com/Rahul200644
+          </a>
+          <a href="https://www.linkedin.com/in/rahul-moguloju-915988382" target="_blank" class="footer-link linkedin-link">
+            💼 linkedin.com/in/rahul-moguloju
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
