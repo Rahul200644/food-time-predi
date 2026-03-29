@@ -1,45 +1,60 @@
-"""
-app.py  –  Flask Backend for Food Delivery Time Predictor
-Uses OpenCage API for free distance calculation (No card needed!)
-"""
-
 from flask import Flask, render_template, request, jsonify
-import pickle, os, numpy as np, requests, math
+import os, numpy as np, requests, math, pickle
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
 
 app = Flask(__name__)
 
-# ── Load ML Model ─────────────────────────────────────────────
+# ── Train model on startup if pkl not found ───────────────────
 MODEL_PATH = os.path.join(os.path.dirname(__file__), "model", "model.pkl")
-with open(MODEL_PATH, "rb") as f:
-    model = pickle.load(f)
 
-# ── Paste YOUR OpenCage API Key here ──────────────────────────
+def train_and_save():
+    np.random.seed(42)
+    n = 500
+    distance  = np.random.uniform(0.5, 20, n)
+    prep_time = np.random.uniform(5, 40, n)
+    traffic   = np.random.choice([1, 2, 3], n)
+    delivery_time = (
+        distance * 3 + prep_time + traffic * 5
+        + np.random.normal(0, 3, n)
+    )
+    delivery_time = np.clip(delivery_time, 5, None)
+    X = np.column_stack([distance, prep_time, traffic])
+    y = delivery_time
+    model = LinearRegression()
+    model.fit(X, y)
+    os.makedirs(os.path.dirname(MODEL_PATH), exist_ok=True)
+    with open(MODEL_PATH, "wb") as f:
+        pickle.dump(model, f)
+    return model
+
+# Load or train model
+try:
+    with open(MODEL_PATH, "rb") as f:
+        model = pickle.load(f)
+except:
+    model = train_and_save()
+
+# ── OpenCage API Key ──────────────────────────────────────────
 OPENCAGE_API_KEY = "5e797507207e4862a8a984b78928cfb2"
-
 TRAFFIC_MAP = {"low": 1, "medium": 2, "high": 3}
 
 
 def get_coordinates(place):
-    """Get latitude & longitude for a place name using OpenCage."""
     url = "https://api.opencagedata.com/geocode/v1/json"
-    params = {
-        "q":   place,
-        "key": OPENCAGE_API_KEY,
-        "limit": 1,
-    }
+    params = {"q": place, "key": OPENCAGE_API_KEY, "limit": 1}
     try:
         resp = requests.get(url, params=params, timeout=5)
         data = resp.json()
         if data["results"]:
             loc = data["results"][0]["geometry"]
             return loc["lat"], loc["lng"]
-    except Exception:
+    except:
         pass
     return None, None
 
 
 def haversine(lat1, lon1, lat2, lon2):
-    """Calculate distance in km between two coordinates."""
     R = 6371
     dlat = math.radians(lat2 - lat1)
     dlon = math.radians(lon2 - lon1)
@@ -68,7 +83,6 @@ def predict():
     distance    = None
     source      = "Manual Entry"
 
-    # Try OpenCage API first
     if restaurant and delivery:
         lat1, lon1 = get_coordinates(restaurant)
         lat2, lon2 = get_coordinates(delivery)
@@ -76,7 +90,6 @@ def predict():
             distance = haversine(lat1, lon1, lat2, lon2)
             source   = "OpenCage API ✅"
 
-    # Fallback to manual
     if distance is None:
         if manual_dist:
             distance = float(manual_dist)
@@ -99,8 +112,4 @@ def predict():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
-
-
-
-
+    app.run(debug=False)
